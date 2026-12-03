@@ -48,7 +48,7 @@ jobs:
         id: positive
         uses: ./
         with:
-          url: ${{ env.FIXTURE_URL }}/pass.json
+          url: ${{ env.FIXTURE_URL }}/pass/.well-known/agent-card.json
           timeout_seconds: "5"
           report_to_commons: "true"
           units_url: ${{ env.FIXTURE_URL }}/units.json
@@ -57,7 +57,7 @@ jobs:
         uses: ./
         continue-on-error: true
         with:
-          url: ${{ env.FIXTURE_URL }}/refuse.json
+          url: ${{ env.FIXTURE_URL }}/refuse/.well-known/agent-card.json
           timeout_seconds: "5"
           report_to_commons: "true"
           units_url: ${{ env.FIXTURE_URL }}/units.json
@@ -65,7 +65,7 @@ jobs:
         id: recovery
         uses: ./
         with:
-          url: ${{ env.FIXTURE_URL }}/pass.json
+          url: ${{ env.FIXTURE_URL }}/pass/.well-known/agent-card.json
           timeout_seconds: "5"
           report_to_commons: "true"
           units_url: ${{ env.FIXTURE_URL }}/units.json

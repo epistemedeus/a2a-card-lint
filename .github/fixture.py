@@ -22,9 +22,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/units.json":
             return self.emit(200, {"data":[]})
-        if self.path in ("/pass.json", "/refuse.json"):
+        if self.path in ("/pass/.well-known/agent-card.json", "/refuse/.well-known/agent-card.json"):
             payload = dict(CARD)
-            if self.path == "/refuse.json":
+            if self.path == "/refuse/.well-known/agent-card.json":
                 payload.pop("name")
             return self.emit(200, payload)
         self.emit(404)
